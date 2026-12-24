@@ -2,6 +2,8 @@
 
 **[Download v1.0.1 ZIP](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN-v1.0.1.zip)** · [16 KiB expansion ROM](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN.ROM) · [Release notes](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.0.1)
 
+**[M4SAVE v2 preview](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.1.0-preview.1)** gives compatible cartridges access to the full 16 KiB save. The preview includes source and hardware test results. Existing v1 games can keep using the stable download above.
+
 **Launch Amstrad Plus cartridges straight from BASIC with a single command.**
 
 **v1.0.1 fixes shared save detection.** If you saw `Cannot create /saves file` with an existing save, replace the ROM in the same slot and reset. Leave your saves in place. The BASIC banner still reads v1.0.
