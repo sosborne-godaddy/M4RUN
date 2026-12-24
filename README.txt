@@ -1,11 +1,11 @@
-M4 Run v1.0.1 for Amstrad Plus
+M4RUN v1.1.0
 
-This update fixes shared save detection. Replace the ROM in the same
-slot and reset. Keep your saves in place. The banner still reads v1.0.
-=====================================
+Back up saves and replace the existing launcher in its slot with M4RUN.ROM. Keep the M4 ROM enabled. Reset to a fresh BASIC prompt. Use only one copy of each launcher.
+
+
 
 Launch a CPR from BASIC in one command. M4 Run uploads the cartridge
-and starts it. For games with M4SAVE v1 support it also prepares the
+and starts it. For games with M4SAVE v1 or v2 support it also prepares the
 save file. You don't need M4 Navigator, CATRUN or a BASIC loader.
 
 What you need
@@ -20,7 +20,7 @@ Installation
 1. Keep the M4 board ROM enabled. Install M4RUN.ROM in a free
    expansion ROM slot, for example slot 4. Leave your other ROMs
    in place. Disable the old experimental M4CTR helper if present.
-2. Reset the Plus and enter BASIC. Look for "M4 Run v1.0 - |M4RUN".
+2. Reset the Plus and enter BASIC. Look for "M4 Run v1.1 - |M4RUN".
 3. Type |M4RUN to choose a cartridge, or give its filename directly.
 
 Choosing a cartridge
@@ -74,7 +74,7 @@ Use |M4RUN or Navigator on each launch to enable M4 saves.
 Game saves
 ----------
 Both launch methods handle saves the same way. Ordinary cartridges
-boot without creating a SAV. A game needs M4SAVE v1 support to save
+boot without creating a SAV. A game needs M4SAVE v1 or v2 support to save
 through M4 Run. PicoGX-only games do not gain M4 support automatically.
 
 For /Games/Hexagon-GX.cpr the first choice is /saves/Hexagon-GX.SAV

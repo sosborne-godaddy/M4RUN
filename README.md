@@ -1,12 +1,11 @@
-# M4RUN v1.0.1
+# M4RUN v1.1.0
 
-**[Download v1.0.1 ZIP](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN-v1.0.1.zip)** · [16 KiB expansion ROM](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN.ROM) · [Release notes](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.0.1)
+[M4RUN-v1.1.0.zip](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.1.0/M4RUN-v1.1.0.zip) · [M4RUN.ROM](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.1.0/M4RUN.ROM) · [SHA256SUMS.txt](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.1.0/SHA256SUMS.txt)
 
-**[M4SAVE v2 preview](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.1.0-preview.1)** gives compatible cartridges access to the full 16 KiB save. The preview includes source and hardware test results. Existing v1 games can keep using the stable download above.
+M4SAVE v2 supports records anywhere in a 16 KiB save file. Existing M4SAVE v1 games and saves need no changes. Games must implement M4 support to save through either launcher. [Release notes](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.1.0)
 
 **Launch Amstrad Plus cartridges straight from BASIC with a single command.**
 
-**v1.0.1 fixes shared save detection.** If you saw `Cannot create /saves file` with an existing save, replace the ROM in the same slot and reset. Leave your saves in place. The BASIC banner still reads v1.0.
 
 Type `|M4RUN` to browse the CPR files on your M4 WiFi SD card. Pick a game with the arrow keys and press Return. M4 Run uploads the cartridge, prepares a save for compatible games and starts the game automatically.
 
@@ -34,7 +33,7 @@ The ZIP includes **M4RUN.ROM** and a text guide. No games or save files are incl
 
 1. Extract the ZIP and install `M4RUN.ROM` in a free expansion ROM slot, such as slot 4. Keep the M4 board ROM enabled.
 2. If you installed the experimental M4CTR helper, disable it.
-3. Reset the Plus and enter BASIC. Look for `M4 Run v1.0 - |M4RUN` in the startup banner.
+3. Reset the Plus and enter BASIC. Look for `M4 Run v1.1 - |M4RUN` in the startup banner.
 
 ## Launching a cartridge
 
@@ -77,7 +76,7 @@ Use the full filename, including the extension, so M4 Run can find the matching 
 
 ## Game saves and PicoGX compatibility
 
-**Ordinary cartridges work without a save file.** M4 Run only creates saves for games with M4SAVE v1 support. A game that supports PicoGX alone needs an update from its developer to save on the M4.
+**Ordinary cartridges work without a save file.** M4 Run only creates saves for games with M4SAVE v1 or v2 support. A game that supports PicoGX alone needs an update from its developer to save on the M4.
 
 **Save transfers have been confirmed in both directions on real M4 WiFi and PicoGX hardware.** For a game that supports both devices, the same 16 KiB `.SAV` file works without conversion.
 
@@ -107,7 +106,7 @@ The shared save fix was confirmed on a real Plus. The v1.0 ROM was tested on an 
 
 ## Build from source
 
-Keep `m4run.asm` and `picker.asm` together. Run RASM from this folder and compare the resulting 16 KiB ROM with the release copy.
+Keep `m4run.asm`, `full.asm` and `picker.asm` together. Run RASM from this folder and compare the resulting 16 KiB ROM with the release copy.
 
 ```sh
 rasm m4run.asm -ob rebuilt.rom

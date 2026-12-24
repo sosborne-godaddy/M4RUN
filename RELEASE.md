@@ -1,11 +1,9 @@
-# M4RUN v1.0.1
+# M4RUN v1.1.0
 
-Fixes an issue where M4RUN could report `Cannot create /saves file` even though the correct save already existed. M4RUN now opens the exact shared filename directly, then checks beside the cartridge if needed. Existing saves remain protected against accidental replacement.
+M4SAVE v2 supports records anywhere in a 16 KiB save file. Existing M4SAVE v1 games and saves need no changes. Games must implement M4 support to save through either launcher.
 
-Confirmed on a real Amstrad Plus. Both the picker and direct launch were also tested in CPCSyntaxError.
+Back up saves and replace the existing launcher in its slot with M4RUN.ROM. Keep the M4 ROM enabled. Reset to a fresh BASIC prompt. Use only one copy of each launcher.
 
-**Upgrade** by replacing M4RUN.ROM in its current slot and resetting the Plus. Leave your SAV files where they are. The BASIC banner still shows v1.0.
+On a physical Amstrad Plus, the v2 test builds exchanged two full 16 KiB patterns across power cycles. A dual-save game loaded an M4 save on PicoGX, saved a settings change there and restored it on M4 without conversion. The stable ROMs also passed the v1 counter and v2 full-file tests in CPCSyntaxError.
 
-- **M4RUN.ROM** is the standalone 16 KiB ROM.
-- **M4RUN-v1.0.1.zip** includes the ROM, instructions and assembly source.
-- **SHA256SUMS.txt** contains both download checksums.
+Related downloads include [M4-Navigator](https://github.com/sosborne-godaddy/M4-Navigator/releases/tag/v1.3.0) and [M4-Save-SDK](https://github.com/sosborne-godaddy/M4-Save-SDK/releases/tag/v2.0.0).
