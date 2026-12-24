@@ -1,4 +1,7 @@
-M4 Run v1.0 for Amstrad Plus
+M4 Run v1.0.1 for Amstrad Plus
+
+This update fixes shared save detection. Replace the ROM in the same
+slot and reset. Keep your saves in place. The banner still reads v1.0.
 =====================================
 
 Launch a CPR from BASIC in one command. M4 Run uploads the cartridge

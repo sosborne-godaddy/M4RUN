@@ -15,10 +15,8 @@ fd equ 33
 pathLen equ 34
 dirLen equ 35
 targetLen equ 36
-targetDir equ 37
 recordLen equ 38
 gameID equ 39
-slotFound equ 43
 reply equ 48
 cart equ reply+144
 target equ cart+120
@@ -278,14 +276,14 @@ launch:
     call close
     jp nz,cartError
 
-    ; Check the central save first, then the older adjacent path. Use
-    ; full LS names since a failed real-mode open can be ambiguous.
+    ; M4 2.0.8 can omit existing saves from a wildcard listing.
+    ; Keep a successful read-only handle for the normal validation.
     call shared
-    call listed
-    jp z,verify
+    call trySave
+    jr nc,verifyRecord
     call local
-    call listed
-    jp z,verify
+    call trySave
+    jr nc,verifyRecord
     call shared
     ld hl,makeDir
     call send
@@ -303,10 +301,10 @@ blankLoop:
     djnz blankLoop
     call close
     jp nz,createError
-verify:
     ld a,#81
     call openTarget
     jp c,saveError
+verifyRecord:
     call getRecord
     jp nz,badSave
     call dataPtr
@@ -435,8 +433,6 @@ shared:
     ld hl,prefix
     ld bc,7
     ldir
-    ld a,7
-    ld (iy+targetDir),a
     call cartPtr
     ld c,(iy+dirLen)
     add hl,bc
@@ -448,8 +444,6 @@ shared:
     ld a,c
     jr makeName
 local:
-    ld a,(iy+dirLen)
-    ld (iy+targetDir),a
     ld a,(iy+pathLen)
     ld (iy+targetLen),a
     call targetPtr
@@ -465,54 +459,24 @@ makeName:
     ldir
     ret
 
-listed:
-    ld a,(iy+targetDir)
-    or a
-    jr nz,listedPath
-    ld hl,pList
-    call send
-    jr listedStart
-listedPath:
-    call targetPtr
-    add a,4
-    ld d,#25
-    call header
-    ld b,(iy+targetDir)
-prefixLoop:
-    ld a,(hl)
-    call byteOut
-    inc hl
-    djnz prefixLoop
-    ld a,"*"
-    call byteOut
-    xor a
-    call byteOut
-    call exchange
-listedStart:
-    ld (iy+slotFound),0
-nextEntry:
-    ld hl,listPacket
-    call send
+trySave:
+    ld a,#81
+    call openTarget
+    ret nc
+    ; Only a missing file/path or generic M4 failure permits fallback.
+    ; CREATE_NEW remains exclusive even if a lookup was inconclusive.
     ld a,(ix+0)
-    cp 2
-    jr z,listDone
-    jp c,saveError
-    call targetPtr
-    ld c,(iy+targetDir)
-    ld b,0
-    add hl,bc
-    push ix
-    pop de
-    inc de
-    inc de
-    inc de
-    call sameName
-    jr nz,nextEntry
-    ld (iy+slotFound),1
-    jr nextEntry
-listDone:
-    ld a,(iy+slotFound)
-    dec a
+    cp 4
+    jp nz,saveError
+    ld a,(ix+4)
+    cp 4
+    jr z,failedLookup
+    cp 5
+    jr z,failedLookup
+    cp #ff
+    jp nz,saveError
+failedLookup:
+    scf
     ret
 
 sameName:

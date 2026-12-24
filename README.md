@@ -1,8 +1,10 @@
-# M4RUN v1.0
+# M4RUN v1.0.1
 
-**[Download v1.0 ZIP](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0/M4RUN-v1.0.zip)** · [16 KiB expansion ROM](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0/M4RUN.ROM) · [Release notes](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.0)
+**[Download v1.0.1 ZIP](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN-v1.0.1.zip)** · [16 KiB expansion ROM](https://github.com/sosborne-godaddy/M4RUN/releases/download/v1.0.1/M4RUN.ROM) · [Release notes](https://github.com/sosborne-godaddy/M4RUN/releases/tag/v1.0.1)
 
 **Launch Amstrad Plus cartridges straight from BASIC with a single command.**
+
+**v1.0.1 fixes shared save detection.** If you saw `Cannot create /saves file` with an existing save, replace the ROM in the same slot and reset. Leave your saves in place. The BASIC banner still reads v1.0.
 
 Type `|M4RUN` to browse the CPR files on your M4 WiFi SD card. Pick a game with the arrow keys and press Return. M4 Run uploads the cartridge, prepares a save for compatible games and starts the game automatically.
 
@@ -95,7 +97,7 @@ Cartridges with identical filenames share the same root save, even if they're in
 
 ## Tested on real hardware
 
-The v1.0 ROM was tested on an Amstrad Plus with M4 firmware 2.0.8. The picker launched a game and loaded its existing save. Hexagon GX also launched directly using both its filename and its full path.
+The shared save fix was confirmed on a real Plus. The v1.0 ROM was tested on an Amstrad Plus with M4 firmware 2.0.8. The picker launched a game and loaded its existing save. Hexagon GX also launched directly using both its filename and its full path.
 
 ## Build from source
 
