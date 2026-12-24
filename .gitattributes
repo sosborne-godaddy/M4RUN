@@ -4,3 +4,5 @@ M4RUN.ROM -text
 *.cpr -text
 *.m4 -text
 demo/files/* -text
+
+RUN2.ROM -text

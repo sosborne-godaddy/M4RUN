@@ -216,8 +216,10 @@ findBoard:
     jr c,launch
     scf
     ret
+fullFlag equ 37
 launch:
     xor a
+    ld (iy+fullFlag),a
     ld (iy+recordLen),a
     call cartPtr
     ld b,(iy+pathLen)
@@ -250,9 +252,24 @@ launch:
     jp nz,badCart
     call dataPtr
     ld de,magic
-    ld b,7
+    ld b,6
     call equal
     jp nz,ordinary
+    ld a,(hl)
+    inc hl
+    cp 1
+    jr z,normalLength
+    cp 2
+    jp nz,ordinary
+    ld a,(hl)
+    cp 128
+    jp nz,badCart
+    push hl
+    call fullSpace
+    pop hl
+    jp c,badCart
+    ld (iy+fullFlag),1
+normalLength:
     ld a,(hl)
     sub 16
     cp 113
@@ -377,6 +394,9 @@ uploaded:
     call equal
     jp nz,badSave
 prepareBoot:
+    ld a,(iy+fullFlag)
+    or a
+    jp nz,fullRun
     ; Preserve BASIC RAM in case CTRBOOT returns without a reset.
     call backupPtr
     ex de,hl
@@ -405,6 +425,9 @@ prepareBoot:
     ld hl,#344d
     ld (token),hl
 boot:
+    call bootCommandV2
+    jr bootTimeout
+bootCommandV2:
     ld a,2
     ld d,#2e
     call header
@@ -416,6 +439,8 @@ bootWait:
     ld a,b
     or c
     jr nz,bootWait
+    ret
+bootTimeout:
     call backupPtr
     ld de,token
     ld bc,tokenBytes
@@ -690,7 +715,7 @@ done:
 
     include "picker.asm"
 
-banner: db "M4 Run v1.0 - |M4RUN",13,10,0
+banner: db "M4 Run V2 TEST - |M4RUN",13,10,0
 msgSpace: db "M4RUN: Not enough free BASIC RAM",13,10,0
 msgUsage: db "Use |M4RUN or |M4RUN,",34,"Game.cpr",34,13,10,0
 msgCart: db "M4RUN: Cannot read CPR",13,10,0
@@ -719,6 +744,7 @@ closePacket: db 3,4,#43
 sizePacket: db 3,#11,#43
 blankPacket: db 131,3,#43
     ds 128,0
+    include "full.asm"
     assert $ <= #10000
     ds #10000-$,0
 
