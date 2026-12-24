@@ -77,7 +77,11 @@ Use the full filename, including the extension, so M4 Run can find the matching 
 
 **Ordinary cartridges work without a save file.** M4 Run only creates saves for games with M4SAVE v1 support. A game that supports PicoGX alone needs an update from its developer to save on the M4.
 
-For games that support both systems, you can **transfer saves between M4 and PicoGX in either direction**. Back up both copies, let any writes finish and switch off before removing the cards. Copy the complete 16 KiB SAV file. The cards don't synchronise automatically.
+**Save transfers have been confirmed in both directions on real M4 WiFi and PicoGX hardware.** For a game that supports both devices, the same 16 KiB `.SAV` file works without conversion.
+
+1. Let the game finish saving and switch off before removing the card.
+2. Back up the destination save. Copy the latest complete `.SAV` into the destination card's root `/saves/` folder. Match the cartridge filename, replacing `.CPR` with `.SAV`.
+3. Launch the game and check your progress before discarding the backup. Copy the updated file back when you switch devices. The cards do not sync automatically.
 
 For a cartridge called `/MYCPR/HEXAGON-GX.CPR`, M4 Run checks for saves in this order.
 
